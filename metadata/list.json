@@ -1,0 +1,11 @@
+[
+  {
+    "type": "frpc",
+    "nameKey": "Frp",
+    "icon": "wifi",
+    "packages": [
+      "https://cdn.jsdelivr.net/gh/Minexa-Assets/runtime-assets@main/metadata/frp/frpc0.70.1.json",
+      "https://raw.githubusercontent.com/Minexa-Assets/runtime-assets/main/metadata/frp/frpc0.70.1.json"
+    ]
+  }
+]
