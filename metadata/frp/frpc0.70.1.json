@@ -1,0 +1,34 @@
+{
+  "type": "frpc",
+  "id": "frpc0.70.1",
+  "name": "Frpc 0.70.1",
+  "version": 1,
+  "versionName": "2026-08-07",
+  "minAppVersion": 25,
+  "description": "frp client runtime (mirrored from venti1112/EdgeCubePackage-Frpc).",
+  "author": "venti1112",
+  "homepage": "https://github.com/Minexa-Assets/runtime-assets",
+  "repository": "https://github.com/Minexa-Assets/runtime-assets",
+  "releaseNotes": "Mirrored frpc 0.70.1 aarch64 package",
+  "packages": {
+    "aarch64": {
+      "arch": [
+        "aarch64"
+      ],
+      "size": 5797865,
+      "sha256": "f3e942818e4b905a929222e5b45c13976a21f1b11738f66885ec1cc4a9269030",
+      "urls": [
+        {
+          "name": "Gitee",
+          "url": "https://gitee.com/minexa-assets/runtime-assets/releases/download/frpc-0.70.1/frpc0.70.1-aarch64.ecpkg",
+          "type": "direct"
+        },
+        {
+          "name": "GitHub",
+          "url": "https://github.com/Minexa-Assets/runtime-assets/releases/download/frpc-0.70.1/frpc0.70.1-aarch64.ecpkg",
+          "type": "direct"
+        }
+      ]
+    }
+  }
+}
