@@ -53,7 +53,7 @@ jobs:
                   "notes": "Mirrored from lovehutaocute/EasyTierEngine@v2.7.0",
                   "files": [
                       ("libeasytier_android_jni.so", "https://github.com/lovehutaocute/EasyTierEngine/releases/download/v2.7.0/libeasytier_android_jni.so", "7fb3e098d55b93c80fc19e15b364d69d69ba16ba998c53fcfd772366ad176d81"),
-                      ("checksums.txt", "https://github.com/lovehutaocute/EasyTierEngine/releases/download/v2.7.0/checksums.txt", "8116535a07a5e5a27cce484dceaa868d9e229497900f95cceb3455b503c31ec"),
+                      ("checksums.txt", "https://github.com/lovehutaocute/EasyTierEngine/releases/download/v2.7.0/checksums.txt", "8116535a07a5e5a27cce484dceaa868d9e229497900f95cceb3455b503c31ec3"),
                   ],
               },
               {
