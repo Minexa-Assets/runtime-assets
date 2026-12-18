@@ -1,0 +1,115 @@
+name: Sync Upstream Releases
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download, verify SHA-256, and publish releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, os, pathlib, subprocess, urllib.request
+
+          RELEASES = [
+              {
+                  "tag": "fcl-jre-2026-08-07",
+                  "title": "FCL JRE (2026-08-07)",
+                  "notes": "Mirrored from venti1112/EdgeCubePackage-JRE@2026-08-07",
+                  "files": [
+                      ("jre17-aarch64.ecpkg", "https://github.com/venti1112/EdgeCubePackage-JRE/releases/download/2026-08-07/jre17-aarch64.ecpkg", "95e03b5cc2237d21be92e8434ac64d7ae50dc02c8ba89b78040bd45e6effbe3b"),
+                      ("jre21-aarch64.ecpkg", "https://github.com/venti1112/EdgeCubePackage-JRE/releases/download/2026-08-07/jre21-aarch64.ecpkg", "c7f4ad8249091f69995f444b5b330252bd3f1b7ed7ac17794b629300e0008f27"),
+                      ("jre25-aarch64.ecpkg", "https://github.com/venti1112/EdgeCubePackage-JRE/releases/download/2026-08-07/jre25-aarch64.ecpkg", "ed6da3924ec56da07fd48325455a2fd54040ef6848f8687a74d49712b21fcf57"),
+                  ],
+              },
+              {
+                  "tag": "frpc-0.70.1",
+                  "title": "frpc 0.70.1 (aarch64)",
+                  "notes": "Mirrored from venti1112/EdgeCubePackage-Frpc@Frpc0.70.1",
+                  "files": [
+                      ("frpc0.70.1-aarch64.ecpkg", "https://github.com/venti1112/EdgeCubePackage-Frpc/releases/download/Frpc0.70.1/frpc0.70.1-aarch64.ecpkg", "f3e942818e4b905a929222e5b45c13976a21f1b11738f66885ec1cc4a9269030"),
+                  ],
+              },
+              {
+                  "tag": "android-php-pm5-latest",
+                  "title": "AndroidPHP (pm5-latest)",
+                  "notes": "Mirrored from ItzxDwi/AndroidPHP@pm5-latest",
+                  "files": [
+                      ("php-android-pm5-latest.tar.gz", "https://github.com/ItzxDwi/AndroidPHP/releases/download/pm5-latest/php-android-pm5-latest.tar.gz", "8108fd9dff93a01a40224e5e1cc554a81604261c29ab0a9b3ea3342fbc736e42"),
+                      ("checksums.sha256", "https://github.com/ItzxDwi/AndroidPHP/releases/download/pm5-latest/checksums.sha256", "caf04431523263d2c20355b3f479d0b7efe0b4a2cc158d854f179cead4ad57a0"),
+                  ],
+              },
+              {
+                  "tag": "easytier-2.7.0",
+                  "title": "EasyTier JNI v2.7.0",
+                  "notes": "Mirrored from lovehutaocute/EasyTierEngine@v2.7.0",
+                  "files": [
+                      ("libeasytier_android_jni.so", "https://github.com/lovehutaocute/EasyTierEngine/releases/download/v2.7.0/libeasytier_android_jni.so", "7fb3e098d55b93c80fc19e15b364d69d69ba16ba998c53fcfd772366ad176d81"),
+                      ("checksums.txt", "https://github.com/lovehutaocute/EasyTierEngine/releases/download/v2.7.0/checksums.txt", "8116535a07a5e5a27cce484dceaa868d9e229497900f95cceb3455b503c31ec"),
+                  ],
+              },
+              {
+                  "tag": "bds-box64-v0.4.5-20261024",
+                  "title": "BDS box64 v0.4.5-20261024",
+                  "notes": "Mirrored from lovehutaocute/minexa-bds-assets@v0.4.5-20261024",
+                  "files": [
+                      ("box64.xz", "https://github.com/lovehutaocute/minexa-bds-assets/releases/download/v0.4.5-20261024/box64.xz", "b0843f9bc4d00e67fd2c744d681115d3044490061afba8e1ca0f2db5671cf81b"),
+                      ("x86libs.tar.xz", "https://github.com/lovehutaocute/minexa-bds-assets/releases/download/v0.4.5-20261024/x86libs.tar.xz", "7215d0946b4af1b60a9cdeb5e019708728bfa358bfe2bafbc28edc4dc0fac2da"),
+                      ("box64.box64rc", "https://github.com/lovehutaocute/minexa-bds-assets/releases/download/v0.4.5-20261024/box64.box64rc", "148f6f8aea0dcac9710a601c8d0267bcb4baef657b7bcd5e6b0b9bf7b7661cd0"),
+                      ("SHA256SUMS", "https://github.com/lovehutaocute/minexa-bds-assets/releases/download/v0.4.5-20261024/SHA256SUMS", "61c7af0f80b6fb73e961596217d8085f1a585f09a106941c4f4516d1495a9c2a"),
+                  ],
+              },
+              {
+                  "tag": "termux-bootstrap-2026.05.24",
+                  "title": "Termux Bootstrap 2026.05.24-r1+apt.android-7",
+                  "notes": "Mirrored from termux/termux-packages@bootstrap-2026.05.24-r1+apt.android-7",
+                  "files": [
+                      ("bootstrap-aarch64.zip", "https://github.com/termux/termux-packages/releases/download/bootstrap-2026.05.24-r1%2Bapt.android-7/bootstrap-aarch64.zip", "1f48f4d05da9fab3ce74fb1d9b137fdbc745ba1f7a6f9e8f743fd89b7047d17b"),
+                      ("bootstrap-arm.zip", "https://github.com/termux/termux-packages/releases/download/bootstrap-2026.05.24-r1%2Bapt.android-7/bootstrap-arm.zip", "99b52156285beffbd79b565b7598ffca2e56fe2ee5e82531c4cdfcfc74d11eb2"),
+                      ("bootstrap-i686.zip", "https://github.com/termux/termux-packages/releases/download/bootstrap-2026.05.24-r1%2Bapt.android-7/bootstrap-i686.zip", "849417137d11c5665ed4d0ec3385edd4b7acf531d236f478aa78c22e4068891e"),
+                      ("bootstrap-x86_64.zip", "https://github.com/termux/termux-packages/releases/download/bootstrap-2026.05.24-r1%2Bapt.android-7/bootstrap-x86_64.zip", "2addf378b964f4258504eb0ac439248b7d261b57efedfbdd6a9a26f82c294875"),
+                  ],
+              },
+          ]
+
+          work = pathlib.Path("staging")
+          work.mkdir(exist_ok=True)
+          for rel in RELEASES:
+              tag = rel["tag"]
+              rdir = work / tag
+              rdir.mkdir(exist_ok=True)
+              paths = []
+              for name, url, want_sha in rel["files"]:
+                  dst = rdir / name
+                  print(f"Downloading {tag}/{name} ...")
+                  req = urllib.request.Request(url, headers={"User-Agent": "Minexa-Sync/1.0"})
+                  with urllib.request.urlopen(req, timeout=120) as r, open(dst, "wb") as f:
+                      h = hashlib.sha256()
+                      while True:
+                          chunk = r.read(65536)
+                          if not chunk:
+                              break
+                          h.update(chunk)
+                          f.write(chunk)
+                  got = h.hexdigest().lower()
+                  if got != want_sha.lower():
+                      raise RuntimeError(f"SHA256 mismatch for {name}: got {got}, want {want_sha}")
+                  print(f"  OK {dst.stat().st_size} bytes sha256={got[:16]}...")
+                  paths.append(str(dst))
+              chk = subprocess.run(["gh", "release", "view", tag], capture_output=True)
+              if chk.returncode != 0:
+                  subprocess.run(
+                      ["gh", "release", "create", tag, "--title", rel["title"], "--notes", rel["notes"], *paths],
+                      check=True
+                  )
+              else:
+                  subprocess.run(["gh", "release", "upload", tag, "--clobber", *paths], check=True)
+          PY
